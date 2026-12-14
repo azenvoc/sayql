@@ -361,8 +361,17 @@ If SayQL saves you time, a ⭐ helps other people find it.
 
 ## Contributing
 
-Contributions are welcome: bug reports, ideas, docs and code. [CONTRIBUTING.md](CONTRIBUTING.md) covers
-setup for each platform, the integration tests, conventions and how to open a pull request. Please follow the
+Contributions are welcome: bug reports, ideas, docs and code. Most of the app is TypeScript, and you can
+run it with a mock backend and demo data in a couple of minutes, with no Rust, database or AI key:
+
+```bash
+pnpm install
+pnpm dev               # http://localhost:1420
+```
+
+Then pick a [good first issue](https://github.com/azenvoc/sayql/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+and comment on it to claim it. [CONTRIBUTING.md](CONTRIBUTING.md) covers the full setup for each platform,
+the integration tests, conventions and how to open a pull request. Please follow the
 [Code of Conduct](CODE_OF_CONDUCT.md), and report security problems privately as described in
 [SECURITY.md](SECURITY.md).
 
