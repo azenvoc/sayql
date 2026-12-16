@@ -1,0 +1,15 @@
+# Findings the CI secret scan (gitleaks) accepts, one per line as commit:file:rule:line.
+# Each was checked by hand. Anything not listed here fails the scan.
+
+# The IndexNow key. It's public by design: the site serves it at sayql.dev/<key>.txt.
+cb0119825d6ba7bfe9f5014b6bc821769abea7f3:scripts/indexnow.py:generic-api-key:21
+
+# Made-up tokens in tests that check SayQL keeps secrets out of commands, notes and AI requests.
+4e54873007dbfb8961f2e6ddebf4b5801186e0fb:src-tauri/src/repos.rs:generic-api-key:590
+4e54873007dbfb8961f2e6ddebf4b5801186e0fb:src-tauri/src/repos.rs:generic-api-key:627
+733a58b3bae6981889a3498f6824cc8cbec51ba7:src-tauri/src/store/note_values.rs:stripe-access-token:674
+d25848e854abca972a1c0d4b284a44c5756adb86:src-tauri/src/ai/agent/mask.rs:stripe-access-token:803
+4e44450487785a393a2859e190bbdf0ba1f7751d:src-tauri/src/handoff.rs:generic-api-key:421
+
+# A doc comment in the vendored sqlx-mysql naming the PEM header, not a key.
+eab441c6c39b46ca7333f293408674b3b859da71:src-tauri/vendor/sqlx-mysql/src/options/mod.rs:private-key:266
