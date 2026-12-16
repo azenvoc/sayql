@@ -9,6 +9,25 @@ Thanks for helping make SayQL better. Bug reports, ideas, docs fixes and code ar
 - **Security problems:** don't open a public issue. See [SECURITY.md](SECURITY.md).
 - **Larger changes:** open an issue first so we can agree on the approach before you spend time on it.
 
+## First 15 minutes
+
+Most of the app is TypeScript, and you can work on it with only [Node.js](https://nodejs.org/) (the version
+in `.node-version`) and pnpm. No Rust, no database and no AI key:
+
+```bash
+git clone https://github.com/azenvoc/sayql && cd sayql
+corepack enable pnpm   # pnpm in the version package.json names
+pnpm install
+pnpm dev               # open http://localhost:1420: the app, with a mock backend and demo data
+pnpm exec vitest run   # the frontend tests, a few seconds
+```
+
+Then pick something: issues labelled
+[good first issue](https://github.com/azenvoc/sayql/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+are small and name the files to start from. Many need only the setup above. For backend changes
+(`src-tauri/`), install Rust as described below; `cd src-tauri && cargo test --lib` builds and runs the
+backend tests (a few minutes the first time, seconds after that).
+
 ## Set up
 
 You need:
@@ -87,14 +106,30 @@ matrix and what each check covers.
 
 ## Making a change
 
-1. Fork the repository and create a branch from `main`.
-2. Keep the change focused: one fix or feature per pull request.
-3. Follow [AGENTS.md](AGENTS.md): the code rules for everyone, people and AI agents alike. CI enforces
+1. **Claim the issue first.** Read its comments and the open pull requests, then leave a short comment
+   saying you're taking it, so two people don't do the same work. A claim with no pull request after
+   about a week is free again. Stuck? Ask in the issue.
+2. Fork the repository and create a branch from `main`.
+3. Keep the change focused: one fix or feature per pull request.
+4. Follow [AGENTS.md](AGENTS.md): the code rules for everyone, people and AI agents alike. CI enforces
    every one of them (formatting, lints, the lint ratchet, architecture checks), and a pull request
    that fails one can't be merged. `pnpm hooks` turns on a pre-commit hook with the fast checks.
-4. Add or update tests, and run `pnpm check` before you push. It runs what CI runs, except the
-   database integration tests.
-5. Open a pull request describing what changed and why.
+5. Add or update tests, and run `pnpm check` before you push. It runs what CI runs, except the
+   database integration tests and the secret scan.
+6. Open a pull request with the template: what changes for the person using SayQL, and how you checked
+   it. UI changes get a screenshot.
+
+**Pull request titles** say the area, then what changes, in a plain sentence:
+`Results: copy as a Markdown table`, `Docs: a page for each database`. Pull requests are squash-merged, so
+the title becomes the commit message and GitHub adds the pull request's number. Put `Fixes #12` in the
+description to link the issue.
+
+**No private data** in code, tests, fixtures, screenshots or issues: no real passwords, API keys, hostnames,
+emails or table rows. Tests use made-up values, like the demo data in `src-tauri/src/db/demo.sql`.
+
+**What happens next:** you'll get a first reply within two working days, usually a review or a question.
+If a change doesn't fit SayQL, we'll say why and close it, rather than leave it open. A pull request needs
+CI to pass before it can be merged.
 
 ## Ground rules for SayQL features
 
