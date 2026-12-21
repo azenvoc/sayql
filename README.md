@@ -19,6 +19,8 @@ They get your schema and the numbers they need, not your rows, unless you say so
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-1f6feb)](LICENSE)
 [![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Linux-475569)](https://github.com/azenvoc/sayql-releases/releases/latest)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-azenvoc-sayql-98a43c28/badge.svg)](https://www.tensorblock.co/mcp/servers/github-azenvoc-sayql-98a43c28)
+
 [**Download**](https://github.com/azenvoc/sayql-releases/releases/latest) · [Docs](https://sayql.dev/docs/) · [Website](https://sayql.dev) · [How it compares](https://sayql.dev/docs/compare/) · [Discussions](https://github.com/azenvoc/sayql/discussions)
 
 <br>
